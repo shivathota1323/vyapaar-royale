@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #140d2b;
+    --cream: #fff8ea;
+    --saffron: #ff7b00;
+    --mango: #ffbe0b;
+    --magenta: #ff2e88;
+    --teal: #06d6a0;
+    --cobalt: #3a86ff;
+    --violet: #7b2cbf;
+    --felt-dark: #093a2e;
+    --felt-light: #0f5c49;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 14%, rgba(255, 190, 11, 0.38), transparent 34%),
+      radial-gradient(circle at 88% 10%, rgba(255, 46, 136, 0.3), transparent 32%),
+      radial-gradient(circle at 82% 88%, rgba(6, 214, 160, 0.34), transparent 36%),
+      radial-gradient(circle at 14% 86%, rgba(58, 134, 255, 0.32), transparent 36%),
+      linear-gradient(135deg, #1b1140 0%, #100b29 52%, #0e2a2e 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'Space Mono', ui-monospace, monospace;
+  }
+}
+
+/* Neo-Pop Funky Offset Hard Shadows */
+.pop-card {
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  border-radius: 1.25rem;
+}
+
+.pop-card-sm {
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 0.9rem;
+}
+
+.pop-card-lg {
+  border: 3.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  border-radius: 1.65rem;
+}
+
+.pop-btn {
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.pop-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pop-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.pop-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Background playful dot grid */
+.bg-funky-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Center Velvet Felt Tabletop */
+.board-felt {
+  background:
+    radial-gradient(circle at 50% 45%, #167a60 0%, #0b493a 58%, #062b22 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Full-viewport board frame (fatter perimeter tracks so all 36 cards are BIG & crisp!) */
+.board-grid {
+  display: grid;
+  grid-template-columns: 1.22fr repeat(8, minmax(0, 1fr)) 1.22fr;
+  grid-template-rows: 1.22fr repeat(8, minmax(0, 1fr)) 1.22fr;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(10, 5, 24, 0.85), 0 0 60px rgba(255, 190, 11, 0.14);
+  background: var(--cream);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .board-grid {
+    grid-template-columns: 1.18fr repeat(8, minmax(0, 1fr)) 1.18fr;
+    grid-template-rows: 1.18fr repeat(8, minmax(0, 1fr)) 1.18fr;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 360px;
+  }
+}
+
+/* Mortgaged diagonal hatching */
+.mortgaged-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(239, 68, 68, 0.18),
+    rgba(239, 68, 68, 0.18) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Dice tumbling animation */
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(18deg) scale(1.14) translateY(-6px); }
+  50% { transform: rotate(-22deg) scale(1.18) translateY(-10px); }
+  75% { transform: rotate(14deg) scale(1.08) translateY(-3px); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes token-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.12); }
+}
+
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@keyframes card-pop {
+  0% { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-token-active {
+  animation: token-hop 1.4s ease-in-out infinite;
+}
+
+.animate-sticker {
+  animation: sticker-float 4.2s ease-in-out infinite;
+}
+
+.animate-card-pop {
+  animation: card-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(20, 13, 43, 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 190, 11, 0.55);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 123, 0, 0.85);
+}
